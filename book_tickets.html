@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets - RailEase</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <link rel="shortcut icon" type="x-icon" href="logo_final.png">
+    <link rel="stylesheet" href="book_tickets.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="main">
+        <!-- -----------------------NAVBAR----------------------- -->
+        <nav class="navbar">
+            <div class="logo">
+                <img src="logo_final.png" alt="Logo">
+            </div>
+            <div class="mainlist">
+                <ul>
+                    <li><a href="home-page.html" class="list"><b>Home</b></a></li>
+                    <li><a href="#" class="list"><b>Book Tickets</b> <i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="search_trains.html">Search trains</a></li>
+                            <li><a href="book_tickets.html">Book tickets</a></li>
+                            <li><a href="#">View schedules</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#" class="list"><b>About Us</b> <i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="company_info.html">Company information</a></li>
+                            <li><a href="contact_us.html">Help</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#" class="list"><b>Other Services</b> <i class="fas fa-caret-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="https://www.swiggy.com/">Order food</a></li>
+                            <li><a href="https://www.amazon.com/">Shopping</a></li>
+                            <li><a href="https://www.netflix.com/">Entertainment</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="login-signup">
+                <a href="homepage.html"><img alt="" src="account.png" class="btn" id="login-btn"></a>
+
+            </div>
+        </nav>
+
+        <!-- -----------------------CONTENT SECTIONS----------------------- -->
+        <div class="content-wrapper">
+            <!-- ----------------------- Book Tickets Section----------------------- -->
+            <div class="book-tickets section">
+                <h1>Book Tickets</h1>
+                <div class="booking-box">
+                    <div class="booking-left">
+                        <p><b>Travel Details</b></p>
+                        <div class="from_to">
+                            <input type="text" placeholder="From" id="from-input">
+                            <input type="text" placeholder="To" id="to-input">
+                        </div>
+                        <div class="trainno">
+                            <input type="number" placeholder="Train Number" id="Train-input">
+                        </div>
+                        <div class="date">
+                            <input type="date" class="date-picker" id="date-input">
+                        </div>
+
+                        <div class="seats">
+                            <p><b>Choose Coach and Seat</b></p>
+                            <select id="coach-select">
+                                <option value="A1">A1</option>
+                                <option value="A2">A2</option>
+                                <option value="A3">A3</option>
+                                <option value="A4">A4</option>
+                                <option value="A5">A5</option>
+                                <option value="A6">A6</option>
+                                <option value="A7">A7</option>
+                                <option value="A8">A8</option>
+                                <option value="A9">A9</option>
+                                <option value="A10">A10</option>
+                                <option value="A11">A11</option>
+                                <option value="A12">A12</option>
+                            </select>
+
+                        </div>
+                        <p><b>Additional Details</b></p>
+                        <div class="additional-details">
+                            <input type="email" placeholder="Email Address" id="email-input">
+                            <input type="tel" placeholder="Phone Number" id="phone-input">
+                        </div>
+                    </div>
+
+                    <div class="booking-right">
+                        <div id="passenger-container">
+                            <div class="passenger-details">
+                                <label for="passenger-name-1">Name:</label>
+                                <input type="text" id="passenger-name-1" name="passenger-name[]">
+                                
+                                <label for="passenger-age-1">Age:</label>
+                                <input type="number" id="passenger-age-1" name="passenger-age[]">
+                                
+                                <label for="seat-1">Seat:</label>
+                                <input type="text" id="seat-1" name="seat[]" readonly onclick="openSeatModal(1)">
+                                
+                                <button id="remove-passenger-1" type="button" onclick="removePassenger(this)">Remove</button>
+                            </div>
+                        </div>
+                        <button id="add" type="button" onclick="addPassenger()">Add Passenger</button>
+                        <p><b>Payment Method</b></p>
+                        <div class="payment-method">
+                            <select id="payment-select" onchange="showPaymentBox()">
+                                <option value="credit-card">Credit Card</option>
+                                <option value="debit-card">Debit Card</option>
+                                <option value="net-banking">Net Banking</option>
+                                <option value="upi">UPI</option>
+                            </select>
+                        </div>
+                        <p><b>Preferences</b></p>
+                        <div class="preferences">
+                            <label><input type="checkbox"> Include Insurance</label>
+                            <label><input type="checkbox"> Meal Preference</label>
+                        </div>
+                        <div class="book">
+                            <button id="bookbtn">Pay and book</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ----------------------- Cancel Tickets Section----------------------- -->
+            <div class="cancel-tickets section">
+                <h1>Cancel Tickets</h1>
+                <div class="cancel-box">
+                    <p><b>Cancellation Details</b></p>
+                    <input type="text" placeholder="PNR Number">
+                    <input type="text" placeholder="Ticket Number">
+                    <input type="text" placeholder="Registered Email Address">
+
+                    <p><b>Additional Information</b></p>
+                    <input type="text" placeholder="Passenger Name">
+                    <input type="tel" placeholder="Phone Number">
+                    <textarea placeholder="Reason for Cancellation"></textarea>
+                    <div class="cancel-button">
+                        <button>Cancel Ticket</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seat Chart Modal -->
+            <div class="modal" id="seat-modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Select Your Seat</h2>
+                    <div class="seat-chart">
+                        <div class="seat-row">
+                            <button class="seat">1</button>
+                            <button class="seat">2</button>
+                            <button class="seat">3</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">4</button>
+                            <button class="seat">5</button>
+                            <button class="seat">6</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">7</button>
+                            <button class="seat">8</button>
+                            <button class="seat">9</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">10</button>
+                            <button class="seat">11</button>
+                            <button class="seat">12</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">13</button>
+                            <button class="seat">14</button>
+                            <button class="seat">15</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">16</button>
+                            <button class="seat">17</button>
+                            <button class="seat">18</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">19</button>
+                            <button class="seat">20</button>
+                            <button class="seat">21</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">22</button>
+                            <button class="seat">23</button>
+                            <button class="seat">24</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">25</button>
+                            <button class="seat">26</button>
+                            <button class="seat">27</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">28</button>
+                            <button class="seat">29</button>
+                            <button class="seat">30</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">31</button>
+                            <button class="seat">32</button>
+                            <button class="seat">33</button>
+                        </div>
+                        <div class="seat-row">
+                            <button class="seat">34</button>
+                            <button class="seat">35</button>
+                            <button class="seat">36</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Payment Modal -->
+            <div class="payment" id="payment-modal">
+                <div class="modal-content">
+                    <!-- Credit Card Payment Box -->
+                    <div id="credit-card-box" class="payment-box" style="display: none;">
+                        <span class="close">&times;</span>
+                        <h3>Credit Card Payment</h3>
+                        <p>Card Number: <input type="text" placeholder="Enter card number"></p>
+                        <p>Expiry Date: <input type="text" placeholder="MM/YY"></p>
+                        <p>CVV: <input type="text" placeholder="Enter CVV"></p>
+                        <button onclick="submitPayment('credit-card-box')">Submit</button>
+                    </div>
+
+                    <!-- Debit Card Payment Box -->
+                    <div id="debit-card-box" class="payment-box" style="display: none;">
+                        <span class="close">&times;</span>
+                        <h3>Debit Card Payment</h3>
+                        <p>Card Number: <input type="text" placeholder="Enter card number"></p>
+                        <p>Expiry Date: <input type="text" placeholder="MM/YY"></p>
+                        <p>CVV: <input type="text" placeholder="Enter CVV"></p>
+                        <button onclick="submitPayment('debit-card-box')">Submit</button>
+                    </div>
+
+                    <!-- Net Banking Payment Box -->
+                    <div id="net-banking-box" class="payment-box" style="display: none;">
+                        <span class="close">&times;</span>
+                        <h3>Net Banking Payment</h3>
+                        <p>Bank Name: <input type="text" placeholder="Enter bank name"></p>
+                        <p>Account Number: <input type="text" placeholder="Enter account number"></p>
+                        <button onclick="submitPayment('net-banking-box')">Submit</button>
+                    </div>
+
+                    <!-- UPI Payment Box -->
+                    <div id="upi-box" class="payment-box" style="display: none;">
+                        <span class="close">&times;</span>
+                        <h3>UPI Payment</h3>
+                        <p>UPI ID: <input type="text" placeholder="Enter UPI ID"></p>
+                        <button onclick="submitPayment('upi-box')">Submit</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="downloadBox">
+                <h3>Your ticket is ready!</h3>
+                
+                <button id="downloadBtn">Download Ticket</button>
+            </div>
+            
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="book_tickets.js"></script>
+</body>
+
+</html>

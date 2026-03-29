@@ -1,0 +1,307 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: rgb(169, 7, 7);
+    --secondary-color: #B0BEC5;
+    --background-color: #121212;
+    --text-color: #ECEFF1;
+    --card-background-color: #1E1E1E;
+    --navbar-background: #2E2E2E;
+    --button-hover: #FF3D00;
+    --submenu-background: #424242;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 60px;
+    line-height: 60px;
+    background-color: var(--navbar-background);
+    z-index: 10000;
+}
+
+.logo img {
+    height: 50px;
+    width: 130px;
+    margin-left: 40px;
+    margin-top: 5px;
+}
+
+.mainlist ul {
+    display: flex;
+    gap: 100px;
+}
+
+.mainlist ul li {
+    list-style-type: none;
+    position: relative;
+}
+
+.mainlist ul li .list {
+    text-decoration: none;
+    color: var(--text-color);
+    padding-bottom: 10px;
+    font-size: 18px;
+}
+
+.mainlist ul li .list:hover {
+    color: var(--primary-color);
+}
+
+.login-signup .btn{
+    width: 60px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    transition: .3s ease;
+    margin-right: 20px;
+    margin-top: 7px;
+ } 
+
+#login-btn:hover,
+#signup-btn:hover {
+    background-color: var(--button-hover);
+}
+
+/* -----------------------SUBMENU----------------------- */
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--submenu-background);
+    padding: 3px 0;
+    border-radius: 8px;
+    min-width: 210px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+}
+
+.submenu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.submenu li {
+    padding: 5px 15px;
+}
+
+.submenu li a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 18px;
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+.submenu li a:hover {
+    color: var(--primary-color);
+}
+
+.mainlist ul li:hover .submenu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* -----------------------SEARCH-BOX----------------------- */
+
+.content-wrapper {
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.section {
+    width: 90%;
+    max-width: 1200px;
+    padding: 20px;
+    background-color: var(--card-background-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-page.section {
+    width: 500px;
+    height: 550px;
+    margin-top:10px ;
+}
+
+.search-page.section h1 {
+    text-align: center;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+/* Centering Headings */
+.section h2 {
+    text-align: center;
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.search-box input,
+.search-box select,
+.search-box button {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    /* margin-top: 10px; */
+
+}
+.search-box input{
+    margin-bottom: 10px;
+}
+
+.search-box button
+{
+    margin-top: 20px;
+}
+
+.search-box p{
+    padding: 5px;
+}
+
+.search-box button {
+    background-color: var(--primary-color);
+    color: #FFF;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.search-box button:hover {
+    background-color: var(--button-hover);
+}
+
+.date {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.date-picker {
+    width: 100%;
+    padding-right: 30px; 
+    border-radius: 5px;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calendar-icon {
+    position: absolute;
+    right: 20px;
+    margin-top:-10px;
+    color: var(--secondary-color);
+    cursor: pointer;
+    pointer-events: none; 
+}
+
+
+.main-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    color: #fff;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    margin-right: 200px;
+}
+
+.parant {
+    font-size: 50px;
+    margin: 20px 0;
+    margin-top: 50px;
+}
+.sub{
+    padding: 5px;
+    font-size: 20px;
+}
+
+/* -----------------------Popular Trains Section-----------------------  */
+ /* -----------------------Customer Reviews Section----------------------- */
+ /* -----------------------Customer Reviews Section-----------------------  */
+
+.grid-4x2,
+.grid-3x1 {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+}
+
+.grid-4x2 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-3x1 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+    background-color: var(--card-background-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    width: 270px;
+    color: var(--text-color);
+    border: 1px solid rgb(87, 78, 78);
+}
+
+.card:hover{
+    transform: scale(1.10);
+    background-color: rgb(169,7,7);
+}
+
+.section.popular-trains{
+    background-color: #333;
+}
+
+.section.train-classes{
+    background-color:#333;
+}
+.section.customer-reviews{
+    background-color: #333;
+}
